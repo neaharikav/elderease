@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ElderEase</title>
+<meta name="claude:search" content="ElderEase is a prototype healthcare helper for older adults. People book a demo appointment step by step, track medicines by time of day, read and listen to plain-language health tips, find hospital departments by floor and landmark, and choose what caregivers can see. Large text, high contrast, English and Telugu. Similar to a senior-friendly patient portal or health companion app.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Noto+Sans+Telugu:wght@400;700&display=swap">
+<style>
+:root{--bg:#F3F6F5;--card:#fff;--ink:#14232B;--mute:#44565E;--line:#B9C8C6;--pri:#0E5A57;--onpri:#fff;--acc:#E0A100;--ok:#1B7A3E;--c1:#0E5A57;--c2:#2F5FA7;--c3:#7E4596;--c4:#B04E17;--c5:#A33A5B;color-scheme:light dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F1A1E;--card:#17262B;--ink:#EEF4F3;--mute:#A9BBBD;--line:#3A4F55;--pri:#5FD0C8;--onpri:#08201F;--acc:#F6C453;--ok:#6FD48F;--c1:#5FD0C8;--c2:#8DB6F0;--c3:#C9A0DB;--c4:#F0A878;--c5:#F09AB5}}
+:root[data-theme="dark"]{--bg:#0F1A1E;--card:#17262B;--ink:#EEF4F3;--mute:#A9BBBD;--line:#3A4F55;--pri:#5FD0C8;--onpri:#08201F;--acc:#F6C453;--ok:#6FD48F;--c1:#5FD0C8;--c2:#8DB6F0;--c3:#C9A0DB;--c4:#F0A878;--c5:#F09AB5}
+html{--fs:1;font-size:calc(18px*var(--fs));scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Atkinson Hyperlegible","Noto Sans Telugu",system-ui,sans-serif;line-height:1.5}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--card);z-index:10}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;min-height:3.1rem;border-radius:14px;border:2px solid var(--line);background:var(--card);padding:.5rem 1rem}
+:focus-visible{outline:4px solid var(--acc);outline-offset:2px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--card);border-bottom:2px solid var(--line);padding:.6rem 1rem;display:flex;flex-wrap:wrap;gap:.5rem 1rem;align-items:center;justify-content:space-between}
+.brand{font-weight:700;font-size:1.4rem;color:var(--pri);background:none;border:0;padding:0;min-height:0}
+.ctl{display:flex;gap:.4rem;flex-wrap:wrap}
+.ctl button{min-height:2.6rem;padding:.2rem .8rem;font-weight:700}
+.ctl .on{background:var(--pri);color:var(--onpri);border-color:var(--pri)}
+main{max-width:760px;margin:0 auto;padding:1rem 1rem 6rem}
+h1{font-size:2.1rem;margin:.6rem 0 .1rem}h2{font-size:1.4rem;margin:1.2rem 0 .5rem}
+small{font-weight:400;color:var(--mute);font-size:.85rem}
+.lead{font-size:1.25rem;margin:.2rem 0 1rem}.mute{color:var(--mute)}
+.banner{background:var(--card);border:2px dashed var(--line);border-radius:12px;padding:.5rem .8rem;font-size:.85rem;color:var(--mute);margin-bottom:1rem}
+.note{background:var(--card);border-left:8px solid var(--ok);border-radius:10px;padding:.7rem 1rem;margin-bottom:.8rem}
+.grid{display:grid;gap:.9rem;grid-template-columns:1fr}
+@media(min-width:620px){.grid{grid-template-columns:1fr 1fr}.grid .tile:first-child{grid-column:1/-1}}
+.tile{text-align:left;border:2px solid var(--line);border-left:12px solid var(--c);padding:1rem 1.1rem;display:flex;flex-direction:column;gap:.2rem;border-radius:16px}
+.tile b{font-size:1.35rem;color:var(--c)}.tile span{color:var(--mute)}
+.opt{display:block;width:100%;text-align:left;margin:.55rem 0;font-size:1.2rem;font-weight:700;min-height:3.6rem}
+.opt:hover,.tile:hover{border-color:var(--pri)}
+.prime{background:var(--pri);color:var(--onpri);border-color:var(--pri);font-weight:700;font-size:1.15rem;min-height:3.4rem}
+.ghost{background:none;margin-top:.6rem}
+.back{background:none;border:0;color:var(--pri);font-weight:700;padding:.2rem 0;min-height:2.4rem;text-decoration:underline}
+.prog{height:12px;background:var(--line);border-radius:6px;overflow:hidden;margin-top:.8rem}.prog span{display:block;height:100%;background:var(--pri);transition:width .3s}
+.row{display:flex;justify-content:space-between;align-items:center;gap:.8rem;background:var(--card);border:2px solid var(--line);border-radius:12px;padding:.7rem 1rem;margin:.5rem 0}
+.row small{display:block}
+.slot{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:.2rem 1rem 1rem;margin:.9rem 0}
+.slot.cur{border-color:var(--acc);border-width:4px}
+.slot em{font-style:normal;background:var(--acc);color:#14232B;border-radius:8px;padding:.05rem .6rem;font-size:.85rem;margin-left:.6rem}
+.med{display:flex;justify-content:space-between;align-items:center;gap:.8rem;flex-wrap:wrap;padding:.6rem 0;border-top:1px solid var(--line)}
+.chk.on{background:var(--ok);border-color:var(--ok);color:#fff;font-weight:700}
+.sw{display:flex;width:100%;justify-content:space-between;margin:.4rem 0}
+.sw.on{border-color:var(--ok)}.sw.on b{color:var(--ok)}
+.card{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:.8rem 1.1rem 1rem;margin:.9rem 0}
+.card h2{margin-top:.3rem;color:var(--c3)}
+.steps{padding-left:1.3rem}.steps li{margin:.5rem 0}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem}.chips .on{background:var(--c4);border-color:var(--c4);color:#fff;font-weight:700}
+.floor{display:inline-block;background:var(--c4);color:#fff;border-radius:10px;padding:.1rem .8rem;font-weight:700}
+input{width:100%;min-height:3.1rem;border:2px solid var(--line);border-radius:12px;padding:.4rem .8rem;background:var(--card);margin:.3rem 0}
+.fab{position:fixed;right:1rem;bottom:calc(1rem + env(safe-area-inset-bottom,0px));background:var(--acc);color:#14232B;border-color:var(--acc);font-weight:700;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+#help{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;padding:1rem;z-index:20}
+#help.show{display:flex}#help>div{background:var(--card);border-radius:18px;padding:1.2rem;max-width:520px;width:100%;max-height:90%;overflow:auto}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(5rem + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);padding:.6rem 1rem;border-radius:12px;display:none;z-index:30;max-width:90%}
+@media print{header,.fab{display:none}}
+</style>
+</head>
+<body>
+<header>
+  <button class="brand" onclick="go('home')" aria-label="ElderEase home">ElderEase</button>
+  <div class="ctl">
+    <button id="bEn" onclick="setLang('en')">English</button>
+    <button id="bTe" onclick="setLang('te')">తెలుగు</button>
+    <button onclick="size(-1)" aria-label="Smaller text">A−</button>
+    <button onclick="size(1)" aria-label="Bigger text">A+</button>
+    <button id="bL" onclick="listen()"></button>
+  </div>
+</header>
+<main id="view" tabindex="-1" aria-live="polite"></main>
+<button class="fab" id="bH" onclick="help(1)"></button>
+<div id="help" role="dialog" aria-modal="true"><div id="helpBox"></div></div>
+<div id="toast" role="status"></div>
+<script>
+const S={
+greet:["Namaste","నమస్తే"],q:["What would you like to do today?","ఈ రోజు మీరు ఏమి చేయాలనుకుంటున్నారు?"],
+appt:["Book an appointment","అపాయింట్‌మెంట్ బుక్ చేయండి"],apptd:["Pick a hospital, department, day and time.","ఆసుపత్రి, విభాగం, రోజు, సమయం ఎంచుకోండి."],
+med:["My medicines","నా మందులు"],medd:["See what to take, and when.","ఏ మందు ఎప్పుడు వేసుకోవాలో చూడండి."],
+info:["Health information","ఆరోగ్య సమాచారం"],infod:["Simple explanations you can listen to.","వినగలిగే సులభమైన వివరణలు."],
+nav:["Find my way in the hospital","ఆసుపత్రిలో దారి కనుక్కోండి"],navd:["Floors, landmarks and lifts.","అంతస్తులు, గుర్తులు, లిఫ్టులు."],
+care:["My caregivers","నా సంరక్షకులు"],cared:["You decide who can see what. You can change this any time.","ఎవరు ఏమి చూడవచ్చో మీరే నిర్ణయించండి. ఎప్పుడైనా మార్చవచ్చు."],
+home:["Home","హోమ్"],listen:["Listen","వినండి"],stop:["Stop","ఆపండి"],help:["Need help?","సహాయం కావాలా?"],close:["Close","మూసివేయండి"],
+sample:["Demo with sample information. Nothing here is real, and none of it is medical advice.","ఇది నమూనా సమాచారంతో డెమో. ఇందులో ఏదీ నిజం కాదు, వైద్య సలహా కూడా కాదు."],
+step:["Step","దశ"],of:["of","లో"],s1:["Which hospital?","ఏ ఆసుపత్రి?"],s2:["Which department?","ఏ విభాగం?"],s3:["Which day?","ఏ రోజు?"],s4:["Which time?","ఏ సమయం?"],s5:["Please check your booking","దయచేసి మీ బుకింగ్ చూడండి"],
+prev:["Go back","వెనక్కి వెళ్లండి"],change:["Change","మార్చండి"],confirm:["Yes, book it","అవును, బుక్ చేయండి"],
+hosp:["Hospital","ఆసుపత్రి"],dept:["Department","విభాగం"],day:["Day","రోజు"],time:["Time","సమయం"],
+done:["Your appointment is booked","మీ అపాయింట్‌మెంట్ బుక్ అయింది"],ref:["Booking number","బుకింగ్ నంబర్"],
+arrive:["Please arrive 15 minutes early and bring your old prescriptions.","దయచేసి 15 నిమిషాలు ముందుగా రండి, పాత ప్రిస్క్రిప్షన్లు తీసుకురండి."],
+find:["Show me the way to the department","విభాగానికి దారి చూపండి"],another:["Book another appointment","మరో అపాయింట్‌మెంట్ బుక్ చేయండి"],
+next:["Next appointment:","తదుపరి అపాయింట్‌మెంట్:"],medtoday:["Medicines taken today:","ఈ రోజు వేసుకున్న మందులు:"],
+morning:["Morning","ఉదయం"],afternoon:["Afternoon","మధ్యాహ్నం"],night:["Night","రాత్రి"],now:["Now","ఇప్పుడు"],
+taken:["Taken","వేసుకున్నాను"],mark:["Mark as taken","వేసుకున్నాను"],remind:["Reminders","గుర్తు చేయడం"],
+remon:["Reminders are on (demo).","గుర్తు చేయడం ఆన్ అయింది (డెమో)."],
+floor:["Floor","అంతస్తు"],ground:["Ground floor","నేల అంతస్తు"],pick:["Choose a department","విభాగాన్ని ఎంచుకోండి"],how:["How to get there","ఎలా వెళ్లాలి"],
+fac:["Help at this hospital","ఈ ఆసుపత్రిలో సహాయం"],
+facl:[["Lifts A and B on every floor","ప్రతి అంతస్తులో లిఫ్ట్ ఎ, బి"],["Ramp at the main entrance","ప్రధాన ద్వారం వద్ద ర్యాంప్"],["Free wheelchairs at Reception","రిసెప్షన్ వద్ద ఉచిత వీల్‌చైర్లు"]],
+allow:["Allow access","అనుమతి ఇవ్వండి"],yes:["Yes","అవును"],no:["No","కాదు"],cansee:["can see:","చూడగలరు:"],nothing:["nothing yet","ఇంకా ఏమీ లేదు"],
+add:["Add caregiver","సంరక్షకుని చేర్చండి"],name:["Name","పేరు"],rel:["Relationship (for example, Daughter)","సంబంధం (ఉదా: కూతురు)"],
+novoice:["This device has no Telugu voice, so audio may not play.","ఈ పరికరంలో తెలుగు వాయిస్ లేదు, ఆడియో రాకపోవచ్చు."],
+words:["Doctors may say:","డాక్టర్లు అనవచ్చు:"],rev:["Sample text. A doctor must review it before real use.","నమూనా పాఠ్యం. నిజంగా వాడే ముందు డాక్టర్ సమీక్షించాలి."],
+tips:[["Tap a big card to start.","Tap A+ to make the text bigger.","Tap Listen to hear the page read aloud.","Tap తెలుగు to change the language.","Nothing is saved until you tap the final “Yes” button."],["మొదలు పెట్టడానికి పెద్ద కార్డును నొక్కండి.","అక్షరాలు పెద్దగా చేయడానికి A+ నొక్కండి.","పేజీని వినడానికి “వినండి” నొక్కండి.","భాష మార్చడానికి English నొక్కండి.","చివరి “అవును” బటన్ నొక్కే వరకు ఏదీ సేవ్ కాదు."]]
+};
+const H=[["City Care Hospital","సిటీ కేర్ హాస్పిటల్"],["Sunrise Medical Centre","సన్‌రైజ్ మెడికల్ సెంటర్"],["Green Valley Hospital","గ్రీన్ వ్యాలీ హాస్పిటల్"]];
+const D=[[["General Medicine","సాధారణ వైద్యం"],0,["Next to the Reception desk","రిసెప్షన్ డెస్క్ పక్కన"]],[["Cardiology","గుండె వైద్యం"],2,["Opposite the pharmacy","మందుల షాపు ఎదురుగా"]],[["Eye Care","కంటి వైద్యం"],0,["Beside the main waiting hall","ప్రధాన వెయిటింగ్ హాల్ పక్కన"]],[["Orthopaedics","ఎముకల వైద్యం"],3,["Near Lift B, then turn right","లిఫ్ట్ బి దగ్గర, తర్వాత కుడివైపు"]],[["Diabetes Clinic","మధుమేహ వైద్యం"],2,["Next to the blood test lab","రక్త పరీక్ష ల్యాబ్ పక్కన"]]];
+const TM=["9:00 AM","10:30 AM","12:00 PM","3:00 PM","4:30 PM"];
+const M=[{n:"Metformin 500 mg",p:["For sugar","చక్కెర కోసం"],a:["After food","భోజనం తర్వాత"],s:[0,2]},{n:"Amlodipine 5 mg",p:["For blood pressure","రక్తపోటు కోసం"],a:["Before breakfast","అల్పాహారానికి ముందు"],s:[0]},{n:"Calcium 500 mg",p:["For bones","ఎముకల కోసం"],a:["After lunch","మధ్యాహ్న భోజనం తర్వాత"],s:[1]},{n:"Atorvastatin 10 mg",p:["For cholesterol","కొలెస్ట్రాల్ కోసం"],a:["After dinner","రాత్రి భోజనం తర్వాత"],s:[2]}];
+const SLT=["8:00 AM","2:00 PM","9:00 PM"];
+const I=[{t:["High blood pressure","అధిక రక్తపోటు"],p:["Blood pressure is the push of blood against your blood vessels. If it stays high for a long time, it strains the heart. Eat less salt, walk every day, and take your tablets daily, even when you feel fine.","రక్తపోటు అంటే రక్తనాళాలపై రక్తం ఇచ్చే ఒత్తిడి. ఎక్కువగా ఉంటే గుండెపై భారం పడుతుంది. ఉప్పు తక్కువగా తినండి, రోజూ నడవండి, బాగున్నా సరే మందులు రోజూ వేసుకోండి."],w:["hypertension","హైపర్‌టెన్షన్"]},{t:["Diabetes (high sugar)","మధుమేహం (చక్కెర ఎక్కువ)"],p:["Diabetes means there is too much sugar in your blood. Eat at regular times, take medicine with food if your doctor says so, and check your feet daily for cuts.","మధుమేహం అంటే రక్తంలో చక్కెర ఎక్కువగా ఉండటం. సమయానికి భోజనం చేయండి, డాక్టర్ చెబితే మందులు భోజనంతో వేసుకోండి, రోజూ పాదాలపై గాయాలు ఉన్నాయేమో చూడండి."],w:["glucose, blood sugar","గ్లూకోజ్, బ్లడ్ షుగర్"]},{t:["Preventing falls","పడిపోకుండా జాగ్రత్తలు"],p:["Falls are common as we age, but many can be prevented. Keep floors dry, use a night light, wear shoes with grip, and get up from bed slowly.","వయసుతో పడిపోవడం సాధారణం, కానీ చాలావరకు నివారించవచ్చు. నేల పొడిగా ఉంచండి, రాత్రి చిన్న లైట్ వాడండి, పట్టు ఉన్న చెప్పులు వేసుకోండి, మంచం నుంచి నెమ్మదిగా లేవండి."],w:["fall risk","పడిపోయే ప్రమాదం"]}];
+const SH={a:["Appointments","అపాయింట్‌మెంట్లు"],m:["Medicine schedule","మందుల షెడ్యూల్"],h:["Health notes","ఆరోగ్య గమనికలు"]};
+let C=[{n:["Priya","ప్రియ"],r:["Daughter","కూతురు"],on:true,s:{a:1,m:1,h:0}},{n:["Ravi","రవి"],r:["Son","కొడుకు"],on:false,s:{a:0,m:0,h:0}}];
+
+let lang="en",view="home",fs=1,navSel=0,remind=false,taken=new Set(),ap={step:0,done:false};
+const $=s=>document.querySelector(s),tx=o=>Array.isArray(o)?o[lang==="en"?0:1]:o,t=k=>tx(S[k]);
+const dayLabel=i=>{const d=new Date();d.setDate(d.getDate()+i+1);return d.toLocaleDateString(lang==="en"?"en-IN":"te-IN",{weekday:"long",day:"numeric",month:"long"})};
+const floorName=n=>n===0?t("ground"):t("floor")+" "+n;
+const apSum=()=>`${tx(D[ap.d][0])}, ${tx(H[ap.h])}, ${dayLabel(ap.day)}, ${TM[ap.tm]}`;
+const F=[["appt","c1"],["med","c2"],["info","c3"],["nav","c4"],["care","c5"]];
+const back=()=>view==="home"?"":`<button class="back" onclick="go('home')">← ${t("home")}</button>`;
+const banner=()=>`<div class="banner">${t("sample")}</div>`;
+
+const V={
+home(){
+  const st=(ap.done?`<div class="note"><b>${t("next")}</b> ${apSum()}</div>`:"")+`<div class="note"><b>${t("medtoday")}</b> ${taken.size} / 5</div>`;
+  return `<h1>${t("greet")}</h1><p class="lead">${t("q")}</p>${st}<div class="grid">${F.map(([k,c])=>`<button class="tile" style="--c:var(--${c})" onclick="go('${k}')"><b>${t(k)}</b><span>${t(k+"d")}</span></button>`).join("")}</div><br>${banner()}`;
+},
+appt(){
+  if(ap.done)return `${back()}<h1>✓ ${t("done")}</h1><div class="card"><p>${apSum()}</p><p class="mute">${t("ref")}: <b>${ap.ref}</b></p><p>${t("arrive")}</p></div><button class="opt prime" onclick="navSel=ap.d;go('nav')">${t("find")}</button><button class="opt" onclick="ap={step:0,done:false};render()">${t("another")}</button>`;
+  const s=ap.step;
+  if(s<4){const keys=["h","d","day","tm"],o=[H.map(tx),D.map(d=>tx(d[0])),[0,1,2,3,4].map(dayLabel),TM][s];
+    return `${back()}<div class="prog"><span style="width:${(s+1)*20}%"></span></div><p class="mute">${t("step")} ${s+1} ${t("of")} 5</p><h1>${t("s"+(s+1))}</h1>${o.map((x,i)=>`<button class="opt" onclick="pick('${keys[s]}',${i})">${x}</button>`).join("")}${s?`<button class="ghost" onclick="ap.step--;render()">← ${t("prev")}</button>`:""}`;}
+  const rows=[["hosp",tx(H[ap.h])],["dept",tx(D[ap.d][0])],["day",dayLabel(ap.day)],["time",TM[ap.tm]]];
+  return `${back()}<div class="prog"><span style="width:100%"></span></div><p class="mute">${t("step")} 5 ${t("of")} 5</p><h1>${t("s5")}</h1>${rows.map(([k,v],i)=>`<div class="row"><div><small>${t(k)}</small><b>${v}</b></div><button onclick="ap.step=${i};render()">${t("change")}</button></div>`).join("")}<button class="opt prime" style="text-align:center" onclick="book()">${t("confirm")}</button><button class="ghost" onclick="ap.step=3;render()">← ${t("prev")}</button>`;
+},
+med(){
+  const h=new Date().getHours(),cur=h<12?0:h<18?1:2;
+  return `${back()}<h1>${t("med")}</h1>${banner()}<button class="sw ${remind?"on":""}" role="switch" aria-checked="${remind}" onclick="remind=!remind;if(remind)toast(t('remon'));render(1)">${t("remind")}: <b>${remind?t("yes"):t("no")}</b></button>`+
+  [0,1,2].map(sl=>`<section class="slot ${sl===cur?"cur":""}"><h2>${t(["morning","afternoon","night"][sl])} <small>${SLT[sl]}</small>${sl===cur?`<em>${t("now")}</em>`:""}</h2>${M.map((m,i)=>m.s.includes(sl)?(k=>`<div class="med"><div><b>${m.n}</b><br>${tx(m.p)}<br><small>${tx(m.a)}</small></div><button class="chk ${taken.has(k)?"on":""}" aria-pressed="${taken.has(k)}" onclick="tg('${k}')">${taken.has(k)?"✓ "+t("taken"):t("mark")}</button></div>`)(i+"-"+sl):"").join("")}</section>`).join("");
+},
+info(){
+  return `${back()}<h1>${t("info")}</h1>${banner()}${I.map((x,i)=>`<section class="card"><h2>${tx(x.t)}</h2><p>${tx(x.p)}</p><p class="mute"><small>${t("words")} <b>${tx(x.w)}</b></small></p><button onclick="sayInfo(${i})">🔊 ${t("listen")}</button></section>`).join("")}<p class="mute"><small>${t("rev")}</small></p>`;
+},
+nav(){
+  const d=D[navSel],f=d[1];
+  return `${back()}<h1>${t("nav")}</h1>${banner()}<h2>${t("pick")}</h2><div class="chips">${D.map((x,i)=>`<button class="${i===navSel?"on":""}" aria-pressed="${i===navSel}" onclick="navSel=${i};render(1)">${tx(x[0])}</button>`).join("")}</div>
+  <section class="card"><h2 style="color:var(--c4)">${tx(d[0])}</h2><p><span class="floor">${floorName(f)}</span></p><h2 style="color:var(--ink);font-size:1.15rem">${t("how")}</h2><ol class="steps"><li>${lang==="en"?"Enter by the main gate and walk to Reception.":"ప్రధాన గేటు నుంచి లోపలికి వచ్చి రిసెప్షన్‌కు వెళ్లండి."}</li><li>${f>0?(lang==="en"?`Take Lift A to floor ${f}.`:`లిఫ్ట్ ఎ ద్వారా ${f}వ అంతస్తుకు వెళ్లండి.`):(lang==="en"?"Stay on the ground floor.":"నేల అంతస్తులోనే ఉండండి.")}</li><li>${lang==="en"?"Look for:":"గుర్తు:"} <b>${tx(d[2])}</b></li></ol></section>
+  <section class="card"><h2 style="color:var(--ink);font-size:1.15rem">${t("fac")}</h2><ul class="steps">${S.facl.map(x=>`<li>${tx(x)}</li>`).join("")}</ul></section>`;
+},
+care(){
+  return `${back()}<h1>${t("care")}</h1><p class="lead">${t("cared")}</p>${banner()}`+C.map((c,i)=>{
+    const ks=c.on?Object.keys(SH).filter(k=>c.s[k]).map(k=>tx(SH[k])).join(", "):"";
+    return `<section class="card"><h2>${tx(c.n)} <small>${tx(c.r)}</small></h2><button class="sw ${c.on?"on":""}" role="switch" aria-checked="${c.on}" onclick="C[${i}].on=!C[${i}].on;render(1)">${t("allow")}: <b>${c.on?t("yes"):t("no")}</b></button>${c.on?Object.keys(SH).map(k=>`<button class="sw ${c.s[k]?"on":""}" role="switch" aria-checked="${!!c.s[k]}" onclick="C[${i}].s.${k}=C[${i}].s.${k}?0:1;render(1)">${tx(SH[k])}: <b>${c.s[k]?t("yes"):t("no")}</b></button>`).join(""):""}<p class="mute">${tx(c.n)} ${t("cansee")} <b>${ks||t("nothing")}</b></p></section>`}).join("")+
+  `<section class="card"><h2>${t("add")}</h2><input id="nn" aria-label="${t("name")}" placeholder="${t("name")}"><input id="nr" aria-label="${t("rel")}" placeholder="${t("rel")}"><button class="opt prime" style="text-align:center" onclick="addC()">${t("add")}</button></section>`;
+}
+};
+
+function render(keep){
+  const y=scrollY;
+  $("#view").innerHTML=V[view]();
+  document.documentElement.lang=lang==="en"?"en":"te";
+  $("#bEn").className=lang==="en"?"on":"";$("#bTe").className=lang==="te"?"on":"";
+  $("#bL").textContent="🔊 "+t("listen");$("#bH").textContent=t("help");
+  if(keep)scrollTo(0,y);else{scrollTo(0,0);$("#view").focus({preventScroll:true})}
+}
+function go(v){speechSynthesis&&speechSynthesis.cancel();view=v;render()}
+function setLang(l){lang=l;render(1)}
+function size(d){const a=[1,1.2,1.4],i=Math.max(0,Math.min(2,a.indexOf(fs)+d));fs=a[i];document.documentElement.style.setProperty("--fs",fs)}
+function pick(k,i){ap[k]=i;ap.step++;render()}
+function book(){ap.done=true;ap.ref="EE-"+(1000+Math.floor(Math.random()*9000));render()}
+function tg(k){taken.has(k)?taken.delete(k):taken.add(k);render(1)}
+function addC(){const n=$("#nn").value.trim(),r=$("#nr").value.trim();if(!n){toast(lang==="en"?"Please type a name first.":"ముందుగా పేరు రాయండి.");return}C.push({n:[n,n],r:[r,r],on:true,s:{a:0,m:0,h:0}});render(1)}
+function say(txt){
+  if(!("speechSynthesis" in window)){toast(lang==="en"?"Audio is not supported on this device.":"ఈ పరికరంలో ఆడియో పనిచేయదు.");return}
+  speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(txt);u.lang=lang==="en"?"en-IN":"te-IN";u.rate=.85;
+  const v=speechSynthesis.getVoices().find(v=>v.lang.replace("_","-").toLowerCase().startsWith(u.lang.slice(0,2)));
+  if(v)u.voice=v;else if(lang==="te")toast(t("novoice"));
+  speechSynthesis.speak(u)
+}
+function listen(){if("speechSynthesis" in window&&speechSynthesis.speaking){speechSynthesis.cancel();return}say($("#view").innerText)}
+function sayInfo(i){say(tx(I[i].t)+". "+tx(I[i].p))}
+function help(o){
+  const b=$("#helpBox");
+  b.innerHTML=`<h2 style="margin-top:0">${t("help")}</h2><ol class="steps">${S.tips[lang==="en"?0:1].map(x=>`<li>${x}</li>`).join("")}</ol><button class="opt prime" style="text-align:center" onclick="help(0)">${t("close")}</button>`;
+  $("#help").classList.toggle("show",!!o);if(o)b.querySelector("button").focus()
+}
+let tt;function toast(m){const e=$("#toast");e.textContent=m;e.style.display="block";clearTimeout(tt);tt=setTimeout(()=>e.style.display="none",3500)}
+document.addEventListener("keydown",e=>{if(e.key==="Escape")help(0)});
+$("#help").addEventListener("click",e=>{if(e.target.id==="help")help(0)});
+render();
+</script>
+</body>
+</html>
